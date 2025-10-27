@@ -1,0 +1,102 @@
+/*
+ * Base styles for the CIBC demo pages
+ *
+ * The design centres a mobile‑sized screenshot on the page without
+ * manipulating the root `<body>` display properties. This ensures
+ * third‑party overlays (such as Tampermonkey userscripts) can append
+ * elements directly to the body without being constrained by flexbox
+ * layouts or hidden overflow.
+ */
+
+/* Reset margins and apply a light background. Avoid setting display
+   properties on the body so overlays can position themselves freely. */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f5f5f5;
+  font-family: sans-serif;
+}
+
+/* A wrapper that centres the phone within the viewport using flexbox.
+   Because this wrapper is separate from the body, overlays added to the
+   body will not inherit these flex properties. */
+.wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Outer shell representing the phone.  `overflow: visible` allows any
+   overlay (e.g. pop‑ups injected by a userscript) to extend beyond the
+   frame.  The aspect‑ratio maintains a tall, narrow profile similar to
+   the original screenshots. */
+.phone {
+  position: relative;
+  width: 360px;
+  aspect-ratio: 805 / 1724;
+  overflow: visible;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  border-radius: 24px;
+}
+
+/* The screenshot fills the entire phone container.  `object-fit: cover`
+   preserves the aspect ratio and crops edges if necessary. */
+.phone-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Overlay anchors define the four clickable quadrants.  Each is
+   absolutely positioned and covers exactly a quarter of the phone’s
+   surface.  The z-index ensures the anchors sit above the image and
+   remain clickable even when other scripts inject content. */
+.quadrant {
+  /* ensure overlays appear above the screenshot */
+  z-index: 1;
+  position: absolute;
+  display: block;
+  color: transparent;
+  text-decoration: none;
+  background-color: transparent;
+  /* optional hover effect so it’s easier to see where the quadrants are */
+  transition: background-color 0.2s ease;
+}
+
+.quadrant:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Top-left quadrant */
+.top-left {
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 50%;
+}
+
+/* Top-right quadrant */
+.top-right {
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 50%;
+}
+
+/* Bottom-left quadrant */
+.bottom-left {
+  top: 50%;
+  left: 0;
+  width: 50%;
+  height: 50%;
+}
+
+/* Bottom-right quadrant */
+.bottom-right {
+  top: 50%;
+  left: 50%;
+  width: 50%;
+  height: 50%;
+}
